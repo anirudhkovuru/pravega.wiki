@@ -17,18 +17,9 @@
 jarvis save <cluster-name>
 ```
 
-* Install helm 2.
+* Install helm 3.
 ```
-> wget https://storage.googleapis.com/kubernetes-helm/helm-v2.10.0-linux-amd64.tar.gz
-> tar -zxvf helm-v2.10.0-linux-amd64.tar.gz
-> sudo cp linux-amd64/helm /usr/local/bin
-```
-
-* Run the following to setup the tiller backend for helm on the cluster.
-```
-> kubectl create serviceaccount --namespace kube-system tiller
-> kubectl create clusterrolebinding tiller-cluster-rule --clusterrole=cluster-admin --serviceaccount=kube-system:tiller
-> helm init --service-account tiller --wait
+curl -L https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3 | bash
 ```
 
 * Install the cert-manager using helm as mentioned [here](https://cert-manager.io/docs/installation/kubernetes/). If you have the `cert-manager.yaml` file then do the following to create the cert-manager.
@@ -44,11 +35,6 @@ helm install --set nfs.server=10.249.249.220 --set nfs.path=/ifs --set storageCl
 * Use the `pvc.yaml` file to setup the tier 2 storage as follows.
 ```
 kubectl create -f pvc.yaml
-```
-
-* Install helm 3.
-```
-curl -L https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3 | bash
 ```
 
 * Clone the [zookeeper-operator repository](https://github.com/pravega/zookeeper-operator). Within the repository run the following to install the zookeeper-operator and the zookeeper.
